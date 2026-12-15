@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQS 題庫管理｜解鎖</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><div class="shell top-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">◆</span><span>「TPHC SQS」百萬富翁大挑戰</span></div><a class="quiet" href="/">返回遊戲</a></div></header>
+  <main class="shell admin-layout">
+    <section class="card admin-lock" aria-labelledby="lock-title">
+      <h1 id="lock-title">解鎖題庫管理</h1>
+      <form method="post" action="/admin">
+        <label for="admin-pin">管理員密碼</label>
+        <input id="admin-pin" type="password" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="current-password">
+        <!-- lock error -->
+        <div class="action-row"><button class="primary" type="submit">解鎖</button></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
