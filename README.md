@@ -1,23 +1,15 @@
-# 「TPHC SQS」百萬富翁大挑戰
+# TPHC「SQS與安全」大挑戰 · 2026_30
 
-本套件以網站版本 `2026_20` 為基礎。包含六個職系共 96 條現行題目、音樂、圖片、錦囊及成績表。職員號碼由玩家在遊戲輸入並顯示在成績表，可自行截圖保留紀錄。
+## 更新 GitHub Pages
 
-## 本機試玩
+1. 解壓縮，將壓縮檔內的檔案放入現有 GitHub Pages 的發佈資料夾。當中的 `index.html` 應與 `.nojekyll` 同層，`audio` 則保留為子資料夾。
+2. 提交修改至現有發佈分支。若尚未設定 GitHub Pages，可在 Settings → Pages 揀選 Deploy from a branch，再揀分支及相應的資料夾。
+3. 待 GitHub 完成部署後，重新載入遊戲，頁尾應顯示 2026_30。
 
-使用 Node.js 24。解壓後，在專案資料夾執行 `npm run dev`，再打開 <http://localhost:4173/>。本機測試版含管理介面，使用測試 PIN `1357`。本機管理頁嘅修改只保留到預覽程式結束，請先匯出所需修改。
+## 更新題庫
 
-## 放上 GitHub
+本版包含各題庫原題，以及匯出時網站已儲存的 213 筆題目修改。遊戲會讀取 `question-edits.json` 的 `edits` 欄位並套用到原題。可在 ChatGPT Sites 的「題庫管理」更新題目，按「匯出修改」，用新匯出的 JSON 物件替換該欄位，然後提交。
 
-1. 將解壓後嘅檔案提交到 GitHub repository 根目錄，連同 `.github/workflows/pages.yml`。
-2. 如需發佈同事遊玩版，前往 **Settings → Pages → Build and deployment → Source**，選 **GitHub Actions**。
-3. 前往 **Actions → Publish game to GitHub Pages → Run workflow**，選擇要發佈嘅分支。部署後可到 **Settings → Pages** 查看網址。
+GitHub Pages 版以靜態網頁運作。題庫管理及密碼驗證繼續在原有 ChatGPT Sites 使用，修改後可用上述方式更新 GitHub Pages。這個壓縮檔只包含遊戲所需的資料，職員號碼及成績在遊戲期間由瀏覽器處理，分享成績圖片由玩家操作。GitHub Pages 發佈後，能瀏覽網站的人都可以讀取網頁的題目及答案資料。
 
-你亦可以執行 `npm run build:pages`，在 `dist/pages` 找到可部署嘅檔案。發佈前請確認題庫、圖片及音樂嘅可分享範圍。瀏覽器會下載遊戲題庫及答案資料。
-
-## 更新題庫和管理遊玩資料
-
-`question-edits.json` 已包括匯出時原網站嘅共用題庫修改。日後可從原網站管理介面「匯出修改」，以匯出檔取代 `question-edits.json`，再執行 Pages 發佈流程。
-
-GitHub Pages 提供同事遊玩版。線上題庫管理功能仍由原網站提供。套件保留原本管理介面及 Worker 原始碼供本機開發，外部主機如需部署線上管理功能，須另行接駁登入驗證及持久儲存。此版本沒有遊玩紀錄資料庫，職員號碼只在瀏覽器用於遊戲及成績表。
-
-參考 [GitHub Pages 自訂發佈流程](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
+在電腦預覽時，請用 HTTP 伺服器開啟網站，例如在解壓資料夾執行 `python -m http.server 8000`，再瀏覽 `http://localhost:8000/`。
