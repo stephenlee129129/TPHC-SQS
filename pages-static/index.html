@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101816">
+  <meta name="description" content="家居支援及照顧服務的 SQS 問答遊戲。六個職系，每關一項服務質素標準。">
+  <title>TPHC 「SQS與安全」大挑戰</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◆</span><span>TPHC 「SQS與安全」大挑戰<small>家居支援及照顧服務</small></span></div>
+      <div class="top-actions">
+        <button id="music-button" class="quiet" type="button" aria-pressed="false">開啟聲音</button>
+        <button id="rules-button" class="quiet" type="button">遊戲玩法</button>
+      </div>
+    </div>
+  </header>
+  <audio id="music-track" src="./audio/background.mp3?v=2026_22" preload="auto" loop></audio>
+  <audio id="intro-track" src="./audio/intro.mp3" preload="auto"></audio>
+  <audio id="correct-track" src="./audio/correct.mp3?v=2026_18" preload="auto"></audio>
+  <audio id="wrong-track" src="./audio/wrong.mp3?v=2026_18" preload="auto"></audio>
+  <audio id="lifeline-phone" src="./audio/lifeline-phone.mp3" preload="auto"></audio>
+  <audio id="lifeline-audience" src="./audio/lifeline-audience.mp3" preload="auto"></audio>
+  <audio id="lifeline-half" src="./audio/lifeline-half.mp3" preload="auto"></audio>
+  <main class="shell layout">
+    <section id="stage" aria-label="遊戲主區"></section>
+    <aside class="ladder" aria-labelledby="ladder-title">
+      <div class="ladder-head">
+        <div><h2 id="ladder-title">積分階梯</h2><p>第 4、8、12 關為保分關</p></div>
+        <span class="ladder-icon" aria-hidden="true">◆</span>
+      </div>
+      <ol id="ladder" reversed start="16"></ol>
+    </aside>
+  </main>
+  <footer class="shell footer">
+    <p class="footer-disclaimer"><strong>聲明</strong>　本遊戲以創意同趣味方式呈現，題目及答案只供參考。遊戲音樂及圖片參考亞洲電視《百萬富翁》節目。</p>
+    <div class="footer-details">
+      <span>SQS 1–16 · 家居支援及照顧服務培訓</span>
+      <a href="https://www.swd.gov.hk/storage/asset/section/604/sc/Service%20Quality%20Standards%20Assessment%20Guide_TC.pdf" target="_blank" rel="noopener noreferrer">社署評估指引</a>
+      <span class="footer-version">版本 2026_30</span>
+    </div>
+  </footer>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <form method="dialog">
+      <h1 class="rules-game-title" tabindex="-1" autofocus>TPHC 「SQS與安全」大挑戰</h1>
+      <div class="rules-copy">
+        <h2 id="rules-title">遊戲玩法</h2>
+        <p>「服務質素標準」（Service Quality Standards，簡稱 SQS）是社署與受資助非政府機構推行「服務表現監察制度」的核心框架之一，當中合共包含 16 條標準。</p>
+        <ul>
+          <li><strong>基本規則：</strong> 輸入職員號碼後，揀遊戲模式同職系。每局 16 題，每題四選一。揀好後按「鎖定答案」。</li>
+          <li><strong>題庫：</strong> SQS 同職安健按職系出題，國安同資訊科技安全按職系分為前線版同辦公室版。混合模式會按所選職系，每類隨機抽 4 題。</li>
+          <li><strong>計分與保分：</strong> 由第一關開始計分，答對即可晉級；一旦答錯，睇完詳盡講解後，系統會按你最高已通過的「保分關」結算分數。成功連過 16 關，即可贏取 100 萬積分！</li>
+          <li><strong>三大錦囊（每局各限用一次）：</strong>
+            <ul>
+              <li><strong>二選一：</strong> 系統會為你移除兩個錯誤選項。</li>
+              <li><strong>問現場觀眾：</strong> 顯示現場模擬投票比例，仲可以聽到觀眾點解咁揀。（註：模擬觀眾意見可能不一，睇法只供參考，最終決定權依然喺你手！）</li>
+              <li><strong>打電話問李 sir：</strong> 逐一分析選項，並結合實際工作情境為你講解及揭曉答案。</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>溫馨提示</h3>
+        <ul>
+          <li>如未聽到背景音樂，請撳右上角的「開啟聲音」。</li>
+          <li>每題作答後可查看選項講解。完成遊戲後可分享成績圖片或自行截圖。所有積分僅作遊戲娛樂用途。</li>
+        </ul>
+        <p class="sqs-checklist">如欲了解社署SQS要求，可瀏覽以下網址<br>
+          <a href="https://www.swd.gov.hk/storage/asset/section/604/tc/Self-assessment_Checklist_for_the_16_SQSs_tc.pdf" target="_blank" rel="noopener noreferrer">服務質素標準「自我評估檢核表」（PDF）</a>
+        </p>
+      </div>
+      <button id="rules-close" class="primary" value="close">明白</button>
+      <div id="rules-entry" hidden>
+        <button class="primary" value="enter">進入挑戰</button>
+        <button class="quiet" value="silent">靜音進入</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="leave-dialog" aria-labelledby="leave-title" aria-describedby="leave-description">
+    <form method="dialog">
+      <h2 id="leave-title">返回職系選擇？</h2>
+      <p id="leave-description">返回後，今局嘅答題進度會清除。</p>
+      <div class="action-row">
+        <button class="quiet" value="stay" autofocus>繼續答題</button>
+        <button class="primary" value="leave">結束今局並返回</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="phone-dialog" aria-labelledby="phone-title">
+    <header class="phone-heading">
+      <h2 id="phone-title">打電話問李sir</h2>
+      <p id="phone-standard" class="hint"></p>
+    </header>
+    <div class="phone-bubble"><strong>李sir</strong><p id="phone-intro"></p></div>
+    <div class="phone-actions">
+      <button class="quiet" id="phone-reveal" type="button" aria-controls="phone-response" aria-expanded="false">聽李sir分析同開估</button>
+    </div>
+    <div id="phone-response" hidden>
+      <div class="phone-bubble">
+        <p id="phone-analysis" tabindex="-1"></p>
+        <ul id="phone-options"></ul>
+        <p id="phone-example"></p>
+        <p id="phone-reason"></p>
+        <p id="phone-answer" class="phone-verdict"></p>
+      </div>
+    </div>
+    <form method="dialog" class="phone-close"><button class="primary" autofocus>返去答題</button></form>
+  </dialog>
+</body>
+</html>
